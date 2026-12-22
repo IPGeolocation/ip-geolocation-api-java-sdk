@@ -9,7 +9,7 @@
 [![Website](https://img.shields.io/badge/Website-ipgeolocation.io-117A37)](https://ipgeolocation.io/)
 
 ## Overview
-The official Java SDK for the [IP Geolocation API](https://ipgeolocation.io/documentation/ip-location-api.html). Use `/v3/ipgeo` and `/v3/ipgeo-bulk` to get IP geolocation, company and ASN data, time zone and network data, hostname and abuse details, browser and device details, and security signals from one API call. Security signals include VPN detection, proxy detection, threat score, Tor detection, attacker flags, and cloud or data center IP checks.
+The official Java SDK for the [IP Geolocation API](https://ipgeolocation.io/documentation/ip-location-api.html). Use `/v3/ipgeo` and `/v3/ipgeo-bulk` to get IP geolocation, company and ASN data, time zone and network data, hostname and abuse details, browser and device details, and security signals from one API call. Security signals include VPN detection, proxy detection, threat score, Tor detection, attacker flags, and cloud or datacenter IP checks.
 
 This SDK supports IPv4, IPv6, and domain lookups, typed Java response classes, raw JSON or XML output, and response metadata including credits charged and request duration.
 
@@ -43,7 +43,7 @@ dependencies {
 }
 ```
 
-### Build From Source
+### Build from Source
 
 ```bash
 git clone https://github.com/IPGeolocation/ip-geolocation-api-java-sdk.git
@@ -111,7 +111,7 @@ try (IpGeolocationClient client = new IpGeolocationClient(config)) {
 - [Quick Start](#quick-start)
 - [At a Glance](#at-a-glance)
 - [Get Your API Key](#get-your-api-key)
-- [What You Can Get From One API Call](#what-you-can-get-from-one-api-call)
+- [What You Can Get from One API Call](#what-you-can-get-from-one-api-call)
 - [Common Use Cases](#common-use-cases)
 - [Security and Risk Signals](#security-and-risk-signals)
 - [Supported Endpoints](#supported-endpoints)
@@ -144,7 +144,7 @@ To use the SDK, create or access your IPGeolocation.io account and copy an API k
 > For backend applications, store your API key in an environment variable or secret manager.
 > For browser-based single lookups on paid plans, use request origin allowlisting instead of exposing an API key in frontend code.
 
-## What You Can Get From One API Call
+## What You Can Get from One API Call
 
 | Data Set | How To Request It | Common Use Cases |
 |----------|-------------------|------------------|
@@ -170,7 +170,7 @@ To use the SDK, create or access your IPGeolocation.io account and copy an API k
 
 ## Security and Risk Signals
 
-Request `include("security")` to receive the `security` object. This adds the signals most teams search for when they need VPN detection, proxy detection, threat score data, anonymous IP checks, or data center IP detection from the same API call.
+Request `include("security")` to receive the `security` object. This adds the signals most teams search for when they need VPN detection, proxy detection, threat score data, anonymous IP checks, or datacenter IP detection from the same API call.
 
 | Search Use Case | SDK Fields |
 |-----------------|-----------|
@@ -182,7 +182,7 @@ Request `include("security")` to receive the `security` object. This adds the si
 | Threat score and risk scoring | `threatScore()` |
 | Bot, spam, and attacker signals | `isBot()`, `isSpam()`, `isKnownAttacker()` |
 | Relay detection | `isRelay()`, `relayProviderName()` |
-| Cloud, hosting, or data center IP detection | `isCloudProvider()`, `cloudProviderName()` |
+| Cloud, hosting, or datacenter IP detection | `isCloudProvider()`, `cloudProviderName()` |
 
 Provider names, confidence scores, and last-seen dates are returned when the API has supporting evidence for the matched VPN, proxy, relay, or hosting signal.
 
@@ -331,7 +331,7 @@ Dot-separated field paths can be passed to `.fields(...)` and `.excludes(...)` t
 
 | Value | Adds to Response | Extra Credits |
 |-------|------------------|---------------|
-| `security` | `security` object with threat score, VPN detection, proxy detection, Tor detection, anonymous IP signals, residential proxy signals, bot and spam signals, attacker flags, relay detection, and cloud or hosting or data center IP identification | +2 |
+| `security` | `security` object with threat score, VPN detection, proxy detection, Tor detection, anonymous IP signals, residential proxy signals, bot and spam signals, attacker flags, relay detection, and cloud, hosting or datacenter IP identification | +2 |
 | `abuse` | `abuse` object | +1 |
 | `geo_accuracy` | `location.locality`, `location.accuracy_radius`, `location.confidence` | 0 |
 | `dma_code` | `location.dma_code` | 0 |
@@ -585,7 +585,7 @@ System.out.println(rawBulkXml.metadata().rawHeaders());
 
 ## Bulk Lookup Examples
 
-### Bulk With All Valid Inputs
+### Bulk with All Valid Inputs
 
 ```java
 import io.ipgeolocation.sdk.model.BulkLookupResult;
@@ -601,7 +601,7 @@ System.out.println("Count: " + response.data().size());
 System.out.println("Credits: " + response.metadata().creditsCharged());
 ```
 
-### Bulk With Mixed Valid and Invalid Inputs
+### Bulk with Mixed Valid and Invalid Inputs
 
 ```java
 import io.ipgeolocation.sdk.model.BulkLookupError;
@@ -738,35 +738,35 @@ For the full list of API-side errors, see the [IP Geolocation API error codes do
 
 ## FAQ
 
-### Can this Java SDK return VPN detection, proxy detection, and threat score data?
+### Can This Java SDK Return VPN Detection, Proxy Detection, and Threat Score Data?
 
-Yes. Use `include("security")` with `/v3/ipgeo` or `/v3/ipgeo-bulk` to receive the `security` object. That object can contain threat score, VPN detection, proxy detection, Tor detection, anonymous IP checks, residential proxy signals, bot and spam signals, known attacker signals, relay detection, and cloud or data center IP identification.
+Yes. Use `include("security")` with `/v3/ipgeo` or `/v3/ipgeo-bulk` to receive the `security` object. That object can contain threat score, VPN detection, proxy detection, Tor detection, anonymous IP checks, residential proxy signals, bot and spam signals, known attacker signals, relay detection, and cloud or datacenter IP identification.
 
-### Can I get geolocation, company, ASN, time zone, and security data in one API call?
+### Can I Get Geolocation, Company, ASN, Time Zone, and Security Data in One API Call?
 
 Yes. A single request can return geolocation, company, ASN, time zone, network, and currency data by default, and you can add more modules such as `security`, `abuse`, `hostname`, and `user_agent` with `include(...)`.
 
-### Does the SDK support domain lookup?
+### Does the SDK Support Domain Lookup?
 
 Yes, but domain lookup requires a paid API plan. On free plans, the live API currently returns `401 Unauthorized` for domain lookups.
 
-### Does the SDK support bulk IP enrichment?
+### Does the SDK Support Bulk IP Enrichment?
 
 Yes. Use `/v3/ipgeo-bulk` through `bulkLookupIpGeolocation(...)` or `bulkLookupIpGeolocationRaw(...)`. Bulk requests support up to 50,000 IPs or domains per request and always require an API key.
 
-### Can I request raw XML instead of typed JSON?
+### Can I Request Raw XML Instead of Typed JSON?
 
 Yes. Use `lookupIpGeolocationRaw(...)` or `bulkLookupIpGeolocationRaw(...)` with `output(ResponseFormat.XML)`. Typed methods are JSON only.
 
-### How do I get user-agent details such as browser, device, and operating system?
+### How Do I Get User-Agent Details Such as Browser, Device, and Operating System?
 
 Use `include("user_agent")` and set the request `User-Agent` header with `.userAgent(...)`. The API can then return browser, device, operating system, and rendering engine details in the `user_agent` object.
 
-### What does `include("*")` return?
+### What Does `include("*")` Return?
 
 On free plans, `include("*")` returns the default response. On paid plans, it returns all modules available to your plan for that request.
 
-### Can I use request origin allowlisting for bulk lookup?
+### Can I Use Request Origin Allowlisting for Bulk Lookup?
 
 No. Request origin allowlisting works only for `/v3/ipgeo` on paid plans. `/v3/ipgeo-bulk` requires an API key.
 
