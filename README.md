@@ -43,7 +43,7 @@ dependencies {
 }
 ```
 
-### Build from Source
+### Build From Source
 
 ```bash
 git clone https://github.com/IPGeolocation/ip-geolocation-api-java-sdk.git
@@ -111,7 +111,7 @@ try (IpGeolocationClient client = new IpGeolocationClient(config)) {
 - [Quick Start](#quick-start)
 - [At a Glance](#at-a-glance)
 - [Get Your API Key](#get-your-api-key)
-- [What You Can Get from One API Call](#what-you-can-get-from-one-api-call)
+- [What You Can Get From One API Call](#what-you-can-get-from-one-api-call)
 - [Common Use Cases](#common-use-cases)
 - [Security and Risk Signals](#security-and-risk-signals)
 - [Supported Endpoints](#supported-endpoints)
@@ -144,7 +144,7 @@ To use the SDK, create or access your IPGeolocation.io account and copy an API k
 > For backend applications, store your API key in an environment variable or secret manager.
 > For browser-based single lookups on paid plans, use request origin allowlisting instead of exposing an API key in frontend code.
 
-## What You Can Get from One API Call
+## What You Can Get From One API Call
 
 | Data Set | How To Request It | Common Use Cases |
 |----------|-------------------|------------------|
@@ -585,7 +585,7 @@ System.out.println(rawBulkXml.metadata().rawHeaders());
 
 ## Bulk Lookup Examples
 
-### Bulk with All Valid Inputs
+### Bulk With All Valid Inputs
 
 ```java
 import io.ipgeolocation.sdk.model.BulkLookupResult;
@@ -601,7 +601,7 @@ System.out.println("Count: " + response.data().size());
 System.out.println("Credits: " + response.metadata().creditsCharged());
 ```
 
-### Bulk with Mixed Valid and Invalid Inputs
+### Bulk With Mixed Valid and Invalid Inputs
 
 ```java
 import io.ipgeolocation.sdk.model.BulkLookupError;
@@ -738,35 +738,35 @@ For the full list of API-side errors, see the [IP Geolocation API error codes do
 
 ## FAQ
 
-### Can This Java SDK Return VPN Detection, Proxy Detection, and Threat Score Data?
+### Can this Java SDK return VPN detection, proxy detection, and threat score data?
 
 Yes. Use `include("security")` with `/v3/ipgeo` or `/v3/ipgeo-bulk` to receive the `security` object. That object can contain threat score, VPN detection, proxy detection, Tor detection, anonymous IP checks, residential proxy signals, bot and spam signals, known attacker signals, relay detection, and cloud or datacenter IP identification.
 
-### Can I Get Geolocation, Company, ASN, Time Zone, and Security Data in One API Call?
+### Can I get geolocation, company, ASN, time zone, and security data in one API call?
 
 Yes. A single request can return geolocation, company, ASN, time zone, network, and currency data by default, and you can add more modules such as `security`, `abuse`, `hostname`, and `user_agent` with `include(...)`.
 
-### Does the SDK Support Domain Lookup?
+### Does the SDK support domain lookup?
 
 Yes, but domain lookup requires a paid API plan. On free plans, the live API currently returns `401 Unauthorized` for domain lookups.
 
-### Does the SDK Support Bulk IP Enrichment?
+### Does the SDK support bulk IP enrichment?
 
 Yes. Use `/v3/ipgeo-bulk` through `bulkLookupIpGeolocation(...)` or `bulkLookupIpGeolocationRaw(...)`. Bulk requests support up to 50,000 IPs or domains per request and always require an API key.
 
-### Can I Request Raw XML Instead of Typed JSON?
+### Can I request raw XML instead of typed JSON?
 
 Yes. Use `lookupIpGeolocationRaw(...)` or `bulkLookupIpGeolocationRaw(...)` with `output(ResponseFormat.XML)`. Typed methods are JSON only.
 
-### How Do I Get User-Agent Details Such as Browser, Device, and Operating System?
+### How do I get user-agent details such as browser, device, and operating system?
 
 Use `include("user_agent")` and set the request `User-Agent` header with `.userAgent(...)`. The API can then return browser, device, operating system, and rendering engine details in the `user_agent` object.
 
-### What Does `include("*")` Return?
+### What does `include("*")` return?
 
 On free plans, `include("*")` returns the default response. On paid plans, it returns all modules available to your plan for that request.
 
-### Can I Use Request Origin Allowlisting for Bulk Lookup?
+### Can I use request origin allowlisting for bulk lookup?
 
 No. Request origin allowlisting works only for `/v3/ipgeo` on paid plans. `/v3/ipgeo-bulk` requires an API key.
 
