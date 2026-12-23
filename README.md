@@ -9,7 +9,7 @@
 [![Website](https://img.shields.io/badge/Website-ipgeolocation.io-117A37)](https://ipgeolocation.io/)
 
 ## Overview
-The official Java SDK for the [IP Geolocation API](https://ipgeolocation.io/documentation/ip-location-api.html). Use `/v3/ipgeo` and `/v3/ipgeo-bulk` to get IP geolocation, company and ASN data, time zone and network data, hostname and abuse details, browser and device details, and security signals from one API call. Security signals include VPN detection, proxy detection, threat score, Tor detection, attacker flags, and cloud or data center IP checks.
+The official Java SDK for the [IP Geolocation API](https://ipgeolocation.io/documentation/ip-location-api.html). Use `/v3/ipgeo` and `/v3/ipgeo-bulk` to get IP geolocation, company and ASN data, time zone and network data, hostname and abuse details, browser and device details, and security signals from one API call. Security signals include VPN detection, proxy detection, threat score, Tor detection, attacker flags, and cloud or datacenter IP checks.
 
 This SDK supports IPv4, IPv6, and domain lookups, typed Java response classes, raw JSON or XML output, and response metadata including credits charged and request duration.
 
@@ -170,7 +170,7 @@ To use the SDK, create or access your IPGeolocation.io account and copy an API k
 
 ## Security and Risk Signals
 
-Request `include("security")` to receive the `security` object. This adds the signals most teams search for when they need VPN detection, proxy detection, threat score data, anonymous IP checks, or data center IP detection from the same API call.
+Request `include("security")` to receive the `security` object. This adds the signals most teams search for when they need VPN detection, proxy detection, threat score data, anonymous IP checks, or datacenter IP detection from the same API call.
 
 | Search Use Case | SDK Fields |
 |-----------------|-----------|
@@ -182,7 +182,7 @@ Request `include("security")` to receive the `security` object. This adds the si
 | Threat score and risk scoring | `threatScore()` |
 | Bot, spam, and attacker signals | `isBot()`, `isSpam()`, `isKnownAttacker()` |
 | Relay detection | `isRelay()`, `relayProviderName()` |
-| Cloud, hosting, or data center IP detection | `isCloudProvider()`, `cloudProviderName()` |
+| Cloud, hosting, or datacenter IP detection | `isCloudProvider()`, `cloudProviderName()` |
 
 Provider names, confidence scores, and last-seen dates are returned when the API has supporting evidence for the matched VPN, proxy, relay, or hosting signal.
 
@@ -331,7 +331,7 @@ Dot-separated field paths can be passed to `.fields(...)` and `.excludes(...)` t
 
 | Value | Adds to Response | Extra Credits |
 |-------|------------------|---------------|
-| `security` | `security` object with threat score, VPN detection, proxy detection, Tor detection, anonymous IP signals, residential proxy signals, bot and spam signals, attacker flags, relay detection, and cloud or hosting or data center IP identification | +2 |
+| `security` | `security` object with threat score, VPN detection, proxy detection, Tor detection, anonymous IP signals, residential proxy signals, bot and spam signals, attacker flags, relay detection, and cloud, hosting or datacenter IP identification | +2 |
 | `abuse` | `abuse` object | +1 |
 | `geo_accuracy` | `location.locality`, `location.accuracy_radius`, `location.confidence` | 0 |
 | `dma_code` | `location.dma_code` | 0 |
